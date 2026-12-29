@@ -49,6 +49,7 @@ from pulp_maven.app.models import (
     _deploy_batch_ctx,
 )
 from pulp_maven.app.util import PulpListingParser
+from pulp_maven.app.versions import version_sort_key
 
 log = logging.getLogger(__name__)
 
@@ -774,7 +775,8 @@ def _create_metadata_content(group_id, artifact_id, versions, pulp_domain):
 
 
 def _build_maven_metadata_xml(group_id, artifact_id, versions):
-    """Build a maven-metadata.xml listing all versions for an artifact."""
+    """Build a maven-metadata.xml listing all versions for an artifact, in Maven version order."""
+    versions = sorted(versions, key=version_sort_key)
     root = Element("metadata")
     SubElement(root, "groupId").text = group_id
     SubElement(root, "artifactId").text = artifact_id
